@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0F4C81;
+  --color-brand-dark: #0B3A63;
+  --color-brand-light: #1D4ED8;
+  --color-accent: #EA580C;
+  --color-surface: #F8FAFC;
+  --color-ink: #0F172A;
+}
+
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: white !important;
+  }
+
+  body:has(> .print-root) > *:not(.print-root),
+  .no-print {
+    display: none !important;
+  }
+
+  .print-root {
+    position: static !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .invoice-sheet {
+    min-height: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
